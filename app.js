@@ -133,7 +133,8 @@ function toon() {
   let h;
   if (f === "lobby") {
     const links = `${uitnodiging()}<div class="kol" style="gap:.5rem"><p><strong>${st.p.length} ${st.p.length === 1 ? "speler" : "spelers"}</strong></p>${spelers()}</div>`;
-    if (TV()) h = `<h1>Spelavond</h1><div class="twk"><div class="kol">${links}</div><div class="kol">${baas() ? instel() : `<p class="weet">${esc((st.p.find(p => p.id === st.h) || { n: "De host" }).n)} kiest het spel op zijn gsm.</p>`}</div></div>`;
+    const [paneel, knop] = baas() ? instel().split(/(?=<button class="go" data-next)/) : [];
+    if (TV()) h = `<h1>Spelavond</h1><div class="twk"><div class="kol">${links}${knop || ""}</div><div class="kol">${baas() ? paneel : `<p class="weet">${esc((st.p.find(p => p.id === st.h) || { n: "De host" }).n)} kiest het spel op zijn gsm.</p>`}</div></div>`;
     else h = `<h1>Hallo ${esc(m.n)}</h1>${links}${baas() ? instel() + (motor ? `<p>Het spel draait op dit toestel. Hou deze pagina open tijdens het spelen.</p>` : "") : `<p>${esc((st.p.find(p => p.id === st.h) || { n: "De host" }).n)} kiest het spel en start.</p>`}<button class="stil" data-doe="weg">Verlaten</button>`;
   } else if (f === "ronde") {
     const t = `<p>Thema ${st.r} van ${st.rt}</p><h1>${esc(st.th)}</h1><p class="weet">${st.rn} ${st.rn === 1 ? "vraag" : "vragen"}, ${st.cfg.tijd} seconden per vraag. Snel en juist levert het meeste op.</p>`;
