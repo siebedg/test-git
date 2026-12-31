@@ -1,103 +1,12 @@
 <!DOCTYPE html>
-<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>Bierquiz</title>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content"><meta name="robots" content="noindex">
+<title>Spelavond</title>
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Barlow:wght@500;700&display=swap" rel="stylesheet">
-<style>
-:root{--rood:#b3131b;--diep:#7d0a12;--creme:#fff4dc;--inkt:#2a0d0a;--goud:#f5b016}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100dvh;background:var(--rood);color:var(--creme);font:500 18px/1.4 Barlow,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-main{max-width:480px;min-height:100dvh;margin:auto;padding:20px 16px 24px;display:flex;flex-direction:column;gap:14px}
-h1,h2{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
-h1{font-size:40px}h2{font-size:27px}p{margin:0}
-.mid{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px}
-label{font-weight:700;display:grid;gap:6px}
-input{font:700 22px Barlow,sans-serif;padding:14px;border:0;border-radius:10px;background:var(--creme);color:var(--inkt);width:100%}
-button{font:700 20px/1.2 Barlow,sans-serif;min-height:60px;padding:12px 16px;border:0;border-radius:12px;background:var(--creme);color:var(--inkt);cursor:pointer;touch-action:manipulation}
-button:focus-visible,input:focus-visible{outline:4px solid var(--goud);outline-offset:2px}
-.go{background:var(--goud)}
-.opt{display:grid;gap:12px;flex:1;grid-auto-rows:1fr;max-height:520px}
-.opt button{display:flex;align-items:center;gap:14px;text-align:left}
-.opt b{font:400 26px "Bowlby One",Impact,sans-serif;color:var(--rood);width:28px;flex:none}
-.opt button:disabled{opacity:.4;cursor:default}.opt .pick:disabled{opacity:1;background:var(--goud)}
-.bar{display:flex;justify-content:space-between;gap:12px;font-weight:700}
-.big{font:400 64px/1 "Bowlby One",Impact,sans-serif;color:var(--goud)}
-.fout{background:var(--diep);padding:10px 14px;border-radius:10px}
-a{color:inherit}
-</style></head><body>
-<main id="app"><div class="mid"><h1>Bierquiz</h1><p>Even laden…</p></div></main>
+<link rel="stylesheet" href="stijl.css?v=3">
+</head><body>
+<div id="meld" role="status" hidden></div>
+<main id="app"><h1>Spelavond</h1><p>Even laden…</p></main>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="net.js?v=2"></script>
-<script>
-{
-const app = document.getElementById("app"), ls = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch { return null; } };
-let id = ls("bq-id"); if (!id) { id = rnd(10); ls("bq-id", id); }
-let naam = ls("bq-naam") || "", code = location.hash.slice(1).toUpperCase().replace(/[^A-Z]/g, "").slice(0, 4);
-let n = null, st = null, laatst = 0, keuze = {}, shown = "", up = 0, begin = 0;
-
-function start() {
-  let err = "";
-  const draw = () => {
-    app.innerHTML = `<form class="mid"><h1>Bierquiz</h1>${err ? `<p class="fout">${err}</p>` : ""}
-    <label>Jouw naam<input id="naam" maxlength="14" autocomplete="off" value="${esc(naam)}"></label>
-    <label>Code op de tv<input id="code" maxlength="4" autocomplete="off" autocapitalize="characters" value="${esc(code)}"></label>
-    <button class="go">Meespelen</button><p>Scherm voor de groep nodig? <a href="tv.html">Open het tv-scherm</a>.</p></form>`;
-    app.querySelector("form").onsubmit = e => {
-      e.preventDefault();
-      naam = document.getElementById("naam").value.trim(); code = document.getElementById("code").value.trim().toUpperCase();
-      if (!naam || code.length !== 4) { err = "Vul je naam en de 4 letters van de tv in."; return draw(); }
-      ls("bq-naam", naam); history.replaceState(null, "", "#" + code); join();
-    };
-  };
-  draw();
-}
-function join() {
-  begin = Date.now(); shown = ""; st = null; keuze = {};
-  n = net(code, "s", "c", o => {
-    if (st && o.t === st.t && o.n <= st.n) return;
-    if (st && o.t !== st.t && o.t < st.t) return;
-    if (st && o.t !== st.t) keuze = {};
-    st = o; laatst = Date.now(); view();
-  }, u => { up = u; if (u) ping(); view(); });
-  view();
-}
-function ping() { n && n.send({ id, naam }); }
-function act(o) { n.send({ id, naam, ...o }); }
-setInterval(() => {
-  if (!n) return;
-  const me = st && st.p.find(p => p.id === id);
-  if (st && st.f === "q" && keuze[st.i] !== undefined && !(me && me.a)) act({ i: st.i, k: keuze[st.i] });
-}, 700);
-setInterval(ping, 3000);
-setInterval(() => n && view(), 1000);
-
-function view() {
-  const weg = !st || Date.now() - laatst > 9000, me = st && st.p.find(p => p.id === id);
-  let h;
-  if (weg || !me) {
-    h = `<div class="mid"><h2>${st ? "Even geen contact met de tv" : "Verbinden met de tv…"}</h2><p>${Date.now() - begin > 9000 ? `Staat het tv-scherm open, met code ${esc(code)}?` : "Een paar seconden."}</p><button id="terug">Andere code</button></div>`;
-  } else {
-    const host = st.h === id, rang = st.p.filter(p => p.s > me.s).length + 1;
-    const btn = t => host ? `<button class="go" id="next">${t}</button>` : "";
-    const wacht = host ? "" : `<p>${esc((st.p.find(p => p.id === st.h) || { n: "De tv" }).n)} gaat verder.</p>`;
-    const bar = `<div class="bar"><span>${esc(me.n)}</span><span>${me.s} punten</span></div>`;
-    if (st.f === "lobby") h = `<div class="mid"><h1>Je doet mee, ${esc(me.n)}</h1><p>${st.p.length} ${st.p.length === 1 ? "speler" : "spelers"} klaar.</p>${host ? "<p>Jij bent spelleider: start zodra iedereen er is.</p>" : wacht}${btn("Start de quiz")}</div>`;
-    else if (st.f === "ronde") h = bar + `<div class="mid"><p>Ronde ${st.r + 1} van 5</p><h1>${esc(st.rn)}</h1>${wacht}${btn("Begin de ronde")}</div>`;
-    else if (st.f === "q") {
-      const k = keuze[st.i];
-      h = bar + `<h2>${esc(st.q)}</h2><div class="opt">${st.o.map((o, j) => `<button data-k="${j}" class="${k === j ? "pick" : ""}" ${k !== undefined || me.a ? "disabled" : ""}><b>${"ABCD"[j]}</b><span>${esc(o)}</span></button>`).join("")}</div><p>${k === undefined && !me.a ? "Hoe sneller, hoe meer punten." : me.a ? "Antwoord binnen." : "Versturen…"}</p>`;
-    } else if (st.f === "antw") {
-      const ok = me.w > 0;
-      h = bar + `<div class="mid"><h1>${ok ? "Juist!" : me.a ? "Fout" : "Te laat"}</h1>${ok ? `<p class="big">+${me.w}</p>` : ""}<p>Het was <strong>${esc(st.o[st.c])}</strong>. ${esc(st.u)}</p><p>Je staat ${rang}e.</p>${btn("Volgende")}</div>`;
-    } else if (st.f === "stand") h = `<div class="mid"><p>Na ronde ${st.r + 1}</p><h1>Je staat ${rang}e</h1><p class="big">${me.s}</p>${wacht}${btn("Volgende ronde")}</div>`;
-    else h = `<div class="mid"><h1>${rang === 1 ? "Gewonnen!" : "Je bent " + rang + "e"}</h1><p class="big">${me.s}</p><p>${me.j} van de 50 juist.</p>${btn("Opnieuw spelen")}</div>`;
-  }
-  if (h === shown) return;
-  shown = h; app.innerHTML = h;
-  const nx = document.getElementById("next"), tr = document.getElementById("terug"), key = st && st.f + st.i + "-" + st.r;
-  if (nx) nx.onclick = () => { nx.disabled = true; act({ next: key }); setTimeout(() => nx.disabled = false, 1500); };
-  if (tr) tr.onclick = () => { n.stop(); n = null; st = null; start(); };
-  app.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { if (keuze[st.i] !== undefined) return; keuze[st.i] = +b.dataset.k; act({ i: st.i, k: keuze[st.i] }); view(); });
-}
-start();
-}
-</script></body></html>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="data.js?v=3"></script><script src="net.js?v=3"></script><script src="spel.js?v=3"></script><script src="teken.js?v=3"></script><script src="app.js?v=3"></script>
+</body></html>

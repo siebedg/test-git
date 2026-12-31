@@ -1,0 +1,89 @@
+:root{--bg:#1d3fae;--diep:#11276f;--creme:#fff4dc;--inkt:#2a0d0a;--goud:#ffcb2e}
+.bier{--bg:#b3131b;--diep:#7d0a12;--goud:#f5b016}
+.tek{--bg:#0d5f63;--diep:#063b3e;--goud:#ffcb2e}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{font-size:17px}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--creme);font:500 1rem/1.4 Barlow,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+main{max-width:30rem;min-height:100dvh;margin:auto;padding:1.1rem 1rem 1.5rem;display:flex;flex-direction:column;gap:.9rem}
+h1,h2,h3,.big,.code{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+h1{font-size:2.3rem}h2{font-size:1.5rem}h3{font-size:1.15rem}p{margin:0}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;gap:1rem}
+.kol{display:grid;gap:.9rem}
+label{font-weight:700;display:grid;gap:.3rem}
+input{font:700 1.25rem Barlow,sans-serif;padding:.75rem;border:0;border-radius:.6rem;background:var(--creme);color:var(--inkt);width:100%}
+button{font:700 1.1rem/1.2 Barlow,sans-serif;min-height:3.2rem;padding:.6rem 1rem;border:0;border-radius:.7rem;background:var(--creme);color:var(--inkt);cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:4px solid var(--goud);outline-offset:2px}
+.go{background:var(--goud)}
+.stil{background:none;color:var(--creme);text-decoration:underline;min-height:2.8rem}
+button:disabled{opacity:.45;cursor:default}
+.vak{background:var(--diep);border-radius:1rem;padding:1rem;display:grid;gap:.8rem}
+.keus{display:flex;flex-wrap:wrap;gap:.5rem}
+.keus button{min-height:2.7rem;padding:.4rem .85rem;font-size:1rem;background:var(--bg);color:var(--creme)}
+.keus [aria-pressed=true]{background:var(--goud);color:var(--inkt)}
+.keus.twee button{flex:1;min-height:3.4rem;font-size:1.1rem}
+.keus small{font-weight:500}
+.bar{display:flex;justify-content:space-between;gap:.8rem;font-weight:700}
+.balk{height:.55rem;border-radius:1rem;background:var(--diep);overflow:hidden}.balk i{display:block;height:100%;width:100%;background:var(--goud);border-radius:1rem;transition:width .25s linear}
+.opt{display:grid;gap:.7rem;flex:1;grid-auto-rows:1fr;max-height:30rem}
+.opt>*{display:grid;grid-template-columns:2rem 1fr;align-items:center;column-gap:.4rem;text-align:left;font-weight:700;background:var(--creme);color:var(--inkt);border-radius:.7rem;padding:.6rem 1rem;min-height:3.6rem}
+.opt b{font:400 1.5rem "Bowlby One",Impact,sans-serif;color:var(--bg)}
+.opt .pick,.opt .juist{background:var(--goud);opacity:1}.opt .nee{background:var(--diep);color:var(--creme)}.opt .nee b{color:var(--creme)}
+.opt small{grid-column:2;font-weight:500}
+.big{font-size:3.6rem;color:var(--goud)}
+.code{font-size:3.4rem;color:var(--goud);letter-spacing:.08em}
+.qr{background:#fff;padding:.7rem;border-radius:.8rem;width:9.5rem;flex:none}.qr svg{display:block;width:100%;height:auto}
+.join{display:flex;gap:1.1rem;align-items:center}
+.sp{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;padding:0;margin:0}
+.sp li{background:var(--creme);color:var(--inkt);font-weight:700;padding:.3rem .85rem;border-radius:9rem}
+.sp .ja{background:var(--goud)}.sp .uit{opacity:.5}
+.rij{display:grid;grid-template-columns:1.6rem 7.5rem minmax(0,1fr) auto;gap:.5rem;align-items:center;font-weight:700}
+.rij span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rij i{display:block;height:1.4rem;background:var(--creme);border-radius:.35rem;min-width:.4rem}.rij:first-child i{background:var(--goud)}
+#meld{position:fixed;z-index:9;left:0;right:0;top:0;background:var(--inkt);color:var(--creme);padding:.6rem 1rem;text-align:center;font-weight:700}
+#bord{display:block;width:100%;aspect-ratio:4/3;background:#fff;border-radius:.6rem;max-height:calc(100dvh - 13.5rem);max-width:calc((100dvh - 13.5rem)*4/3);min-width:min(100%,15rem);margin:auto;user-select:none;-webkit-user-select:none}
+.tek main{gap:.6rem;padding-top:.7rem}
+.woord{font:700 1.7rem/1.15 Barlow,sans-serif;text-align:center;display:flex;flex-wrap:wrap;justify-content:center;gap:.1rem .9rem}
+.woord span{white-space:nowrap}.woord u{display:inline-block;min-width:1.05em;margin:0 .08em;text-align:center;text-decoration:none;border-bottom:.13em solid;text-transform:uppercase;line-height:1.1}
+.woord em{font-style:normal;font-size:1rem;align-self:center;white-space:nowrap}
+.raad{display:grid;grid-template-columns:1fr auto;gap:.5rem}
+.chat{list-style:none;margin:0;padding:0;display:grid;gap:.15rem;align-content:start}.chat .ok{color:var(--goud);font-weight:700}.chat .b{font-weight:700}
+.kl{display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem}
+.kl button{min-height:2.5rem;padding:0;border:.2rem solid transparent}.kl [aria-pressed=true]{border-color:var(--creme);outline:.2rem solid var(--inkt)}
+.tl{display:grid;grid-template-columns:repeat(7,1fr);gap:.4rem}
+.tl button{min-height:2.8rem;padding:0;font-size:.85rem;display:grid;place-items:center;background:var(--diep);color:var(--creme)}.tl [aria-pressed=true]{background:var(--goud);color:var(--inkt)}
+.tl i{display:block;border-radius:50%;background:currentColor}
+/* groot scherm */
+.tv{font-size:clamp(11px,min(1.25vw,2.15vh),40px)}
+.tv main{max-width:none;padding:2.5rem 3.5rem;justify-content:center;gap:1.8rem}
+.tv body{font-size:1.4rem}.tv h1{font-size:4.6rem}.tv h2{font-size:3rem}.tv h3{font-size:1.7rem}
+.tv button{font-size:1.3rem;min-height:3rem}.tv .keus button{font-size:1.2rem;min-height:2.6rem}
+.tv .twk{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
+.tv .qr{width:15rem}.tv .code{font-size:5rem}
+.tv .metglas{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:3.5rem;align-items:center}
+.tv .opt{grid-template-columns:1fr 1fr;gap:1.1rem;max-height:none}.tv .opt>*{font-size:1.9rem;line-height:1.15;min-height:6.6rem;padding:1.1rem 1.4rem;grid-template-columns:3rem 1fr}.tv .opt b{font-size:2.5rem}.tv .opt small{font-size:1.25rem}
+.tv .rij{font-size:1.8rem;grid-template-columns:3rem 14rem minmax(0,1fr) auto}.tv .rij i{height:2.4rem}
+.tv .weet{font-size:1.8rem}.tv .voet{display:flex;justify-content:flex-end;gap:1rem;align-items:center}
+.tv .tekv{display:grid;grid-template-columns:minmax(0,1fr) 22rem;gap:2.5rem;align-items:center}
+.tv #bord{max-height:calc(100dvh - 12rem);max-width:calc((100dvh - 12rem)*4/3)}.tv .woord{font-size:3rem}.tv .woord em{font-size:1.4rem}
+.tv.tek main,.tv .tek main{gap:1.2rem;padding-top:1.5rem;padding-bottom:1.5rem}
+.glas{position:relative;height:31rem}
+.glas .in{position:absolute;inset:0;background:var(--diep);clip-path:polygon(0 0,100% 0,86% 100%,14% 100%);overflow:hidden}
+.vul{position:absolute;left:0;right:0;bottom:0;height:88%;background:var(--goud);transition:height .25s linear}
+.vul::before{content:"";position:absolute;left:0;right:0;top:-1.6rem;height:3rem;background:var(--creme);border-radius:1.5rem 1.5rem 0 0}
+.kaars .in{clip-path:none;overflow:visible;background:none;inset:0 3rem;border-bottom:1.2rem solid var(--diep)}
+.kaars .vul{left:1.2rem;right:1.2rem;background:#ff8f7a;border-radius:.8rem .8rem 0 0}
+.kaars .vul::before{left:50%;right:auto;top:-1.4rem;width:.4rem;height:1.6rem;margin-left:-.2rem;background:var(--inkt);border-radius:0}
+.kaars .vul::after{content:"";position:absolute;left:50%;top:-4.4rem;width:2.4rem;height:3.6rem;margin-left:-1.2rem;background:var(--goud);border-radius:50% 50% 50% 50%/65% 65% 35% 35%}
+.glas strong{position:absolute;inset:auto 0 2.4rem;text-align:center;font:400 3.6rem/1 "Bowlby One",Impact,sans-serif;color:var(--inkt)}
+.glas .laag{color:var(--creme)}
+@media(max-width:800px){.tv .twk,.tv .metglas,.tv .tekv{grid-template-columns:1fr;gap:1.5rem}.tv .glas{display:none}.tv main{padding:1.5rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.code{white-space:nowrap}
+html:not(.tv) .code{font-size:2.4rem}
+html:not(.tv) .qr{width:8.5rem}
+html:not(.tv) .join p{font-size:.95rem;overflow-wrap:anywhere}
+html:not(.tv) .tl button{font-size:.8rem}
+.tv .twk{grid-template-columns:2fr 3fr;align-items:start}
+.tv .twk .vak{gap:.55rem;padding:1.1rem 1.3rem}.tv .twk h3{font-size:1.3rem}.tv .twk .keus{gap:.4rem}.tv .twk .keus button{font-size:1.05rem;min-height:2.3rem;padding:.25rem .75rem}
+.tv .twk h1{font-size:3.4rem}
+.tv .tekv .rij{grid-template-columns:2rem minmax(0,1fr) auto;font-size:1.5rem}.tv .tekv .rij i{display:none}.tv .tekv .rij:first-child span{color:var(--goud)}
