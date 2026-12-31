@@ -1,6 +1,6 @@
 // Live tekenbord. De tekenaar stuurt stukjes lijn; een inhoudslijst (l) laat iedereen gaten opsporen en opnieuw opvragen.
 const Bord = (() => {
-  const cv = document.createElement("canvas"); cv.width = 800; cv.height = 600; cv.id = "bord";
+  const cv = document.createElement("canvas"); cv.width = 800; cv.height = 600; cv.id = "bord"; cv.setAttribute("role", "img"); cv.setAttribute("aria-label", "Tekenbord");
   const cx = cv.getContext("2d", { willReadFrequently: true });
   let sleutel = "", str = new Map(), stuur = () => {}, mij = null, tekenaar = null, actief = false;
   let kleur = "#1b1b1b", dik = 10, vul = false, nr = 0, bezig = null, verz = 0, vraagT = 0;
