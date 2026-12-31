@@ -32,7 +32,7 @@ h1{font-size:5.6rem}h2{font-size:3.3rem}p{margin:0}
 .bier{position:absolute;left:1.5rem;right:1.5rem;bottom:0;height:88%;background:#ff8f7a;border-radius:.8rem .8rem 0 0;transition:height .3s linear}
 .bier::before{content:"";position:absolute;left:50%;top:-1.4rem;width:.4rem;height:1.6rem;margin-left:-.2rem;background:var(--inkt)}
 .bier::after{content:"";position:absolute;left:50%;top:-4.4rem;width:2.4rem;height:3.6rem;margin-left:-1.2rem;background:var(--goud);border-radius:50% 50% 50% 50%/65% 65% 35% 35%}
-.glas strong{position:absolute;inset:auto 0 3rem;text-align:center;font:400 6rem/1 "Bowlby One",Impact,sans-serif;color:var(--inkt)}
+.glas strong{position:absolute;inset:auto 0 2.4rem;text-align:center;font:400 3.6rem/1 "Bowlby One",Impact,sans-serif;color:var(--inkt)}
 .glas .laag{color:var(--creme)}
 footer{position:fixed;left:0;right:0;bottom:0;background:var(--diep);padding:.7rem 4rem;display:flex;justify-content:space-between;align-items:center;gap:2rem;font-size:1.3rem}
 footer div{display:flex;gap:1rem;align-items:center}
@@ -108,7 +108,7 @@ setInterval(zend, 1500);
 setInterval(() => {
   const l = Math.max(0, g.eind - Date.now()), q = g.f === "q";
   $("bier").style.height = (q ? 6 + 78 * l / TIJD : 84) + "%";
-  $("tel").textContent = q ? Math.ceil(l / 1000) : ""; $("tel").className = q && l / TIJD < .3 ? "laag" : "";
+  $("tel").textContent = q ? Math.ceil(l / 1000) : ""; $("tel").className = q && l / TIJD < .15 ? "laag" : "";
   if (q && !l) toon(); else klaar();
 }, 250);
 function info() { $("info").textContent = (up ? "" : "Verbinden… ") + (g.f === "lobby" ? (up ? `Klaar om te spelen (${up} verbindingen)` : "") : `Vraag ${g.i + 1} van ${V.length}, ${RONDES[g.r].naam}. Later instappen kan met code ${g.code}.`); }
