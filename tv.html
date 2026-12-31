@@ -46,7 +46,7 @@ button:focus-visible{outline:4px solid var(--creme);outline-offset:2px}
 <footer><div id="info"></div><div><button class="stil" id="nieuw">Nieuw spel</button><button id="next">Start</button></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
-<script src="vragen.js"></script><script src="net.js"></script>
+<script src="vragen.js"></script><script src="net.js?v=2"></script>
 <script>
 {
 const TIJD = 25000, $ = i => document.getElementById(i), V = RONDES.flatMap((r, ri) => r.vragen.map(v => ({ q: v[0], o: v[1], u: v[2], r: ri })));
@@ -110,7 +110,7 @@ setInterval(() => {
   $("tel").textContent = q ? Math.ceil(l / 1000) : ""; $("tel").className = q && l / TIJD < .45 ? "laag" : "";
   if (q && !l) toon(); else klaar();
 }, 250);
-function info() { $("info").textContent = (up ? "" : "Verbinden… ") + (g.f === "lobby" ? (up ? "Klaar om te spelen" : "") : `Vraag ${g.i + 1} van ${V.length}, ${RONDES[g.r].naam}. Later instappen kan met code ${g.code}.`); }
+function info() { $("info").textContent = (up ? "" : "Verbinden… ") + (g.f === "lobby" ? (up ? `Klaar om te spelen (${up} verbindingen)` : "") : `Vraag ${g.i + 1} van ${V.length}, ${RONDES[g.r].naam}. Later instappen kan met code ${g.code}.`); }
 function stand(max) {
   const l = [...g.p].sort((a, b) => b.s - a.s).slice(0, max), top = Math.max(1, l[0] ? l[0].s : 1);
   return `<div class="kol" style="gap:.9rem">${l.map(p => `<div class="rij"><span>${g.p.filter(x => x.s > p.s).length + 1}</span><span>${esc(p.n)}</span><i style="width:${100 * p.s / top}%"></i><span>${p.s}</span></div>`).join("")}</div>`;
